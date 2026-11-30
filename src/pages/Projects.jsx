@@ -22,6 +22,16 @@ const projects = [
     status: "Under Construction",
     link: null,
   },
+  {
+    number: "03",
+    title: "Restaurant Management System",
+    category: "Restaurant Management Software",
+    description:
+      "A restaurant management website designed to manage menu items, orders, customer records, and payments. Currently in development.",
+    tech: ["React", "Node.js", "MySQL"],
+    status: "In Development",
+    link: null,
+  },
 ];
 
 function Projects() {
