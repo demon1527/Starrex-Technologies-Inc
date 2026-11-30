@@ -22,19 +22,8 @@ function App() {
   <BrowserRouter>
    <RouteSeo /><ScrollToTopOnRoute /><ScrollToTopButton /><AmbientSoundToggle /><PlanetController /><Navbar />
    <Routes>
-    <Route path="/" element={<Home />} />
-    <Route path="/projects" element={<Projects />} />
-    <Route path="/products" element={<Products />} />
-    <Route path="/services" element={<Services />} />
-    <Route path="/software-development" element={<SoftwareDevelopment />} />
-    <Route path="/about" element={<About />} />
-    <Route path="/team" element={<Team />} />
-    <Route path="/contact" element={<Contact />} />
-    <Route path="/privacy" element={<Privacy />} />
-    <Route path="/terms" element={<Terms />} />
-    <Route path="*" element={<NotFound />} />
-   </Routes>
-   <Footer />
+    <Route path="/" element={<Home />} /><Route path="/projects" element={<Projects />} /><Route path="/products" element={<Products />} /><Route path="/services" element={<Services />} /><Route path="/software-development" element={<SoftwareDevelopment />} /><Route path="/about" element={<About />} /><Route path="/team" element={<Team />} /><Route path="/contact" element={<Contact />} /><Route path="/privacy" element={<Privacy />} /><Route path="/terms" element={<Terms />} /><Route path="*" element={<NotFound />} />
+   </Routes><Footer />
   </BrowserRouter>
  );
 }
