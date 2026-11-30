@@ -6,12 +6,12 @@ const primaryNavigation = [
   { label: "Home", to: "/", end: true },
   { label: "Projects", to: "/projects" },
   { label: "Services", to: "/services" },
-  { label: "About", to: "/about" },
+  { label: "Software", to: "/software-development" },
 ];
 const menuNavigation = [
   { label: "Products", to: "/products" },
-  { label: "Software Development", to: "/software-development" },
   { label: "Our Team", to: "/team" },
+  { label: "About", to: "/about" },
   { label: "Privacy Policy", to: "/privacy" },
   { label: "Terms & Conditions", to: "/terms" },
 ];
@@ -59,11 +59,13 @@ function Navbar() {
           </button>
           <nav className={"navbar-more-menu" + (isOpen ? " is-open" : "")}
             id="navbar-more-menu" aria-label="More pages">
-            <p className="navbar-menu-heading">EXPLORE MORE</p>
-            {menuNavigation.map(renderLink)}
             <div className="navbar-mobile-primary">
               <p className="navbar-menu-heading">MAIN PAGES</p>
               {primaryNavigation.map(renderLink)}
+            </div>
+            <div className="navbar-explore-more">
+              <p className="navbar-menu-heading">EXPLORE MORE</p>
+              {menuNavigation.map(renderLink)}
             </div>
           </nav>
         </div>
