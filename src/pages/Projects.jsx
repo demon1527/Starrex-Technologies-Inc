@@ -15,8 +15,8 @@ const projects = [
   },
   {
     number: "02",
-    title: "Abdul & Co Construction",
-    category: "Construction Website",
+    title: "Arcline Associates",
+    category: "Architecture & Construction Website",
     description: "Project under construction.",
     tech: [],
     status: "Under Construction",
