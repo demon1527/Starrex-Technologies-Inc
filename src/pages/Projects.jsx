@@ -15,22 +15,21 @@ const projects = [
   },
   {
     number: "02",
-    title: "University Website",
-    category: "Web Development",
-    description:
-      "A university website built with a focus on usability, clear information structure, and responsive design.",
-    tech: ["HTML", "CSS", "JavaScript"],
-    status: "Completed",
+    title: "Arcline Associates",
+    category: "Architecture & Construction Website",
+    description: "Project under construction.",
+    tech: [],
+    status: "Under Construction",
     link: null,
   },
   {
     number: "03",
-    title: "Starrex Technologies",
-    category: "Brand Website",
+    title: "Restaurant Management System",
+    category: "Restaurant Management Software",
     description:
-      "Our own digital home — designed to represent our vision, services, and commitment to building digital solutions.",
-    tech: ["React", "CSS", "JavaScript"],
-    status: "In Progress",
+      "A restaurant management website designed to manage menu items, orders, customer records, and payments. Currently in development.",
+    tech: ["React", "Node.js", "MySQL"],
+    status: "In Development",
     link: null,
   },
 ];
@@ -103,11 +102,13 @@ function Projects() {
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
 
-                <div className="project-tech" aria-label="Technologies used">
-                  {project.tech.map((tech) => (
-                    <span key={tech}>{tech}</span>
-                  ))}
-                </div>
+                {project.tech.length > 0 && (
+                  <div className="project-tech" aria-label="Technologies used">
+                    {project.tech.map((tech) => (
+                      <span key={tech}>{tech}</span>
+                    ))}
+                  </div>
+                )}
 
                 {project.link ? (
                   <a
