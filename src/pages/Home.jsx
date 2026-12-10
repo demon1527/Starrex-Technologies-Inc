@@ -1,11 +1,12 @@
 import Hero from "../sections/Hero";
-import HomeExplore from "../sections/HomeExplore";
+import HomeLanding from "../sections/HomeLanding";
+import "../styles/HomeLanding.css";
 
 function Home() {
   return (
     <main>
       <Hero />
-      <HomeExplore />
+      <HomeLanding />
     </main>
   );
 }
