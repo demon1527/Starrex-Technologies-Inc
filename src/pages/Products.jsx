@@ -1,12 +1,6 @@
 import "../styles/Products.css";
 
-// Add new products to this list. Each one becomes a card automatically.
-//
-// whopUrl: paste the checkout link from Whop
-//          (Whop dashboard > Products > the link icon on the product's row).
-// price:   must match the price set on Whop.
-//
-// While whopUrl is empty the card shows "Coming soon" and nothing can be clicked.
+// Products are displayed as compact cards and link directly to Whop checkout.
 const products = [
   {
     id: "ai-starter-pack",
@@ -22,8 +16,26 @@ const products = [
     ],
     image: "/products/ai-starter-pack-art.webp",
     imageAlt: "Illustration of a chat window with an AI prompt and a workflow card",
-    price: "$1.99/per month", // monthly subscription price
-    whopUrl: "https://whop.com/batman-9ca8/happy-87/", // TODO: paste your Whop checkout link
+    price: "$1.99/per month",
+    whopUrl: "https://whop.com/batman-9ca8/happy-87/",
+    buttonLabel: "Buy on Whop",
+  },
+  {
+    id: "alone-story",
+    category: "Hollow Ink / Psychological Horror",
+    title: "ALONE",
+    description:
+      "Living alone was always peaceful. Until strange photographs, unexplained messages, and something hiding beneath the bed shattered that peace. But what if the real question isn't who's inside your home… but who's trapped outside?",
+    includes: [
+      "A complete psychological horror short story",
+      "A cinematic digital reading experience",
+      "A disturbing twist you won't see coming",
+    ],
+    image: null,
+    imageAlt: "ALONE, a psychological horror short story by Hollow Ink",
+    whopUrl: "https://whop.com/hollow-ink-stories/hollow-ink-stories-51/",
+    buttonLabel: "Get the story",
+    cover: true,
   },
 ];
 
@@ -40,8 +52,8 @@ function Products() {
           <span> use today.</span>
         </h1>
         <p>
-          Practical guides and tools from Starrex Technologies. Pick one, check
-          out on Whop, and get access right away.
+          Practical guides, tools and original stories from Starrex Technologies.
+          Pick one, check out on Whop, and get access right away.
         </p>
       </div>
 
@@ -51,16 +63,21 @@ function Products() {
         </div>
 
         <div className="products-list">
-          {products.map((product) => {
-            const available = Boolean(product.whopUrl);
-
-            return (
-              <article
-                className="product-card"
-                key={product.id}
-                aria-labelledby={`${product.id}-title`}
-              >
-                <div className="product-media">
+          {products.map((product) => (
+            <article
+              className="product-card"
+              key={product.id}
+              aria-labelledby={`${product.id}-title`}
+            >
+              <div className="product-media">
+                {product.cover ? (
+                  <div className="product-cover" role="img" aria-label={product.imageAlt}>
+                    <span className="cover-brand">HOLLOW INK</span>
+                    <span className="cover-title">ALONE</span>
+                    <span className="cover-subtitle">Some things are better left unnoticed.</span>
+                    <span className="cover-edition">STORY NO. 001</span>
+                  </div>
+                ) : (
                   <img
                     className="product-image"
                     src={product.image}
@@ -69,55 +86,43 @@ function Products() {
                     height="900"
                     loading="lazy"
                   />
+                )}
+              </div>
+
+              <div className="product-info">
+                <span className="product-category">{product.category}</span>
+                <h3 id={`${product.id}-title`}>{product.title}</h3>
+                <p className="product-description">{product.description}</p>
+
+                <ul className="product-includes">
+                  {product.includes.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+
+                <div className="product-buy">
+                  {product.price && (
+                    <span className="product-price">{product.price}</span>
+                  )}
+                  <a
+                    href={product.whopUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="product-button"
+                    aria-label={`${product.buttonLabel} — ${product.title} on Whop (opens in a new tab)`}
+                  >
+                    {product.buttonLabel}
+                    <span aria-hidden="true">↗</span>
+                  </a>
                 </div>
 
-                <div className="product-info">
-                  <span className="product-category">{product.category}</span>
-                  <h3 id={`${product.id}-title`}>{product.title}</h3>
-                  <p className="product-description">{product.description}</p>
-
-                  <ul className="product-includes">
-                    {product.includes.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-
-                  <div className="product-buy">
-                    {available ? (
-                      <>
-                        {product.price && (
-                          <span className="product-price">{product.price}</span>
-                        )}
-                        <a
-                          href={product.whopUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="product-button"
-                          aria-label={`Buy ${product.title} on Whop (opens in a new tab)`}
-                        >
-                          Buy on Whop
-                          <span aria-hidden="true">↗</span>
-                        </a>
-                      </>
-                    ) : (
-                      <button
-                        type="button"
-                        className="product-button"
-                        disabled
-                      >
-                        Coming soon
-                      </button>
-                    )}
-                  </div>
-
-                  <p className="product-note">
-                    Checkout opens on Whop in a new tab. You get access through
-                    your Whop account after you pay.
-                  </p>
-                </div>
-              </article>
-            );
-          })}
+                <p className="product-note">
+                  Checkout opens on Whop in a new tab. Digital access is provided
+                  through your Whop account after purchase.
+                </p>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </main>

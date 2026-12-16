@@ -1,5 +1,4 @@
 
-import founderPhoto from "../assets/AH.webp";
 import { Link } from "react-router-dom";
 import "../styles/Team.css";
 
@@ -56,7 +55,7 @@ function Team() {
             aria-label="Founder portrait"
           >
             <img
-              src={founderPhoto}
+              src="/Images/AH.webp?v=2"
               alt="Abdul Hadi, CEO and Founder of Starrex Technologies"
               width="1152"
               height="1536"
