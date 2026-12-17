@@ -65,6 +65,19 @@
   backdrop-filter: blur(0.75rem);
 }
 
+.product-media-cover {
+  min-height: 0;
+  padding: 0;
+  background: #050505;
+}
+
+.product-cover-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
 .product-media {
   display: flex;
   justify-content: center;
