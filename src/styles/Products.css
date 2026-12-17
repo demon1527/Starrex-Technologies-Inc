@@ -95,6 +95,19 @@
   height: auto;
 }
 
+/* Wide artwork for responsive story banners */
+.product-picture {
+  display: block;
+  width: 100%;
+}
+
+.product-image-banner {
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
 .product-info {
   display: flex;
   flex-direction: column;
