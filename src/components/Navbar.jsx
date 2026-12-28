@@ -6,9 +6,10 @@ const primaryNavigation = [
   { label: "Home", to: "/", end: true },
   { label: "Projects", to: "/projects" },
   { label: "Services", to: "/services" },
-  { label: "Software", to: "/software-development" },
+  { label: "Softwares", to: "/softwares" },
 ];
 const menuNavigation = [
+  { label: "Software Development", to: "/software-development" },
   { label: "Products", to: "/products" },
   { label: "Our Team", to: "/team" },
   { label: "About", to: "/about" },
