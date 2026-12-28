@@ -5,6 +5,7 @@ export const SITE_NAME = "Starrex Technologies";
 export const pageMeta = {
  "/": { title: "Starrex Technologies | Web & Software Development", description: "Starrex Technologies builds modern websites, web applications and custom software for businesses and startups. Tell us about your project." },
  "/projects": { title: "Projects | Starrex Technologies", description: "Explore websites and software projects built by Starrex Technologies, from first idea to launch." },
+ "/softwares": { title: "Softwares | Starrex Technologies", description: "Explore web applications and practical software tools offered by Starrex Technologies." },
  "/products": { title: "Products | Starrex Technologies", description: "Practical digital products from Starrex Technologies, including AI prompt and automation guides. Check out securely on Whop." },
  "/services": { title: "Services | Starrex Technologies", description: "Web development and custom software development, delivered through a clear process: discover, plan, build and refine." },
  "/software-development": { title: "Software Development | Starrex Technologies", description: "Custom software built around your goals: practical tools and business applications designed to grow with you." },
