@@ -1,158 +1,71 @@
 import { Link } from "react-router-dom";
 import "../styles/SoftwareDevelopment.css";
 
-const solutions = [
-  {
-    number: "01",
-    title: "Custom Business Software",
-    description:
-      "Purpose-built applications shaped around your operations, helping your team manage work with less friction.",
-    points: ["Internal business tools", "Workflow-specific applications", "Centralized information systems"],
-  },
-  {
-    number: "02",
-    title: "Automation & Integrations",
-    description:
-      "Reduce repetitive work and connect the tools you already use through reliable, thoughtfully designed workflows.",
-    points: ["Task and process automation", "Third-party API integrations", "Data flow and system connections"],
-  },
-  {
-    number: "03",
-    title: "Web-Based Applications",
-    description:
-      "Accessible, responsive applications that bring useful functionality to the browser on the devices your team relies on.",
-    points: ["Interactive web applications", "Dashboards and management panels", "Responsive user experiences"],
-  },
+const capabilities = [
+  { number: "01", title: "Custom business software", text: "Purpose-built applications shaped around your operations, helping your team work with less friction.", tags: ["Internal tools", "Management systems", "Dashboards"] },
+  { number: "02", title: "Web applications", text: "Responsive browser-based experiences that make useful functionality accessible wherever work happens.", tags: ["Interactive platforms", "Client portals", "Web apps"] },
+  { number: "03", title: "Automation & integrations", text: "Connected workflows that reduce repetitive tasks and help the tools you already use work together.", tags: ["Process automation", "API integrations", "System connections"] },
 ];
-
 const stages = [
-  ["01", "Understand", "We learn how your business works, what is slowing it down, and what the solution needs to achieve."],
-  ["02", "Define", "We map the requirements, agree on the essential features, and establish a practical development plan."],
-  ["03", "Develop", "We build in focused stages, keeping functionality, usability, and maintainability in view."],
-  ["04", "Improve", "We test the result, refine the details, and prepare the solution to support your next steps."],
+  ["01", "Discover", "Understand the challenge, the people using the solution, and what success should look like."],
+  ["02", "Plan", "Define the essential features, technical direction, and a practical development roadmap."],
+  ["03", "Build", "Develop in focused stages, keeping usability, performance, and maintainability in view."],
+  ["04", "Refine", "Test the experience, improve the details, and prepare the solution for real-world use."],
 ];
 
 function SoftwareDevelopment() {
   return (
-    <main className="software-page">
-      <section className="software-hero">
-        <div className="software-hero-content">
+    <main className="software-page software-redesign">
+      <section className="software-redesign-hero">
+        <div className="software-redesign-copy">
           <div className="hero-badge"><span className="status-dot" />SOFTWARE DEVELOPMENT</div>
-          <h1>
-            Software built
-            <br />
-            <span>around your</span>
-            <br/>
-            <span>world.</span>
-          </h1>
-          <p>
-            The right software should make complicated work feel simpler.
-            We create practical digital tools, applications and connected
-            systems shaped around the way you work.
-          </p>
+          <h1>We turn complex<br /><span>work into simple</span><br />software.</h1>
+          <p>From custom business tools to connected web applications, we build software around real problems and the way people actually work.</p>
           <div className="software-hero-actions">
-            <Link to="/contact" className="software-button">
-              Discuss Your Idea <span aria-hidden="true">↗</span>
-            </Link>
-            <a href="#software-solutions" className="software-secondary-link">
-              Explore capabilities <span aria-hidden="true">↓</span>
-            </a>
+            <Link to="/contact" className="software-button">Start a project <span>↗</span></Link>
+            <a href="#our-approach" className="software-secondary-link">See how we work <span>↓</span></a>
           </div>
         </div>
-        <div className="software-hero-note" aria-hidden="true">
-          <span>THOUGHTFUL ENGINEERING</span>
-          <strong>Built to<br />work smarter.</strong>
-          <i>ST / 02</i>
+        <div className="software-redesign-art" aria-hidden="true">
+          <div className="software-art-orbit orbit-one" /><div className="software-art-orbit orbit-two" />
+          <div className="software-art-core"><span>ST</span><small>SOFTWARE<br />ENGINEERING</small></div>
+          <div className="software-art-chip chip-one">BUILT AROUND YOU</div>
+          <div className="software-art-chip chip-two">IDEA → SOLUTION</div>
+          <div className="software-art-index">ST / 02<br /><b>THOUGHTFUL<br />ENGINEERING</b></div>
         </div>
       </section>
 
-      <section className="software-intro" id="software-solutions">
-        <div className="software-intro-heading">
-          <span className="section-label">WHAT WE BUILD</span>
-          <h2>
-            Tools that solve
-            <br />
-            <span>real problems.</span>
-          </h2>
-        </div>
-        <p>
-          No unnecessary complexity. Just useful technology designed with a
-          clear purpose, a thoughtful user experience, and room to grow.
-        </p>
+      <section className="software-redesign-intro" id="our-approach">
+        <div><span className="section-label">WHAT WE DO</span><h2>Technology with<br /><span>a clear purpose.</span></h2></div>
+        <p>Good software is not about adding more features. It is about removing friction, making information easier to use, and giving people tools that help them move forward.</p>
       </section>
 
-      <section className="software-solutions">
-        {solutions.map((solution) => (
-          <article className="software-solution-card" key={solution.number}>
-            <div className="software-solution-top">
-              <span>{solution.number} / SOLUTION</span>
-              <span aria-hidden="true">↗</span>
-            </div>
-            <h3>{solution.title}</h3>
-            <p>{solution.description}</p>
-            <ul>
-              {solution.points.map((point) => (
-                <li key={point}><span aria-hidden="true">＋</span>{point}</li>
-              ))}
-            </ul>
+      <section className="software-capabilities">
+        {capabilities.map((item) => (
+          <article className="software-capability" key={item.number}>
+            <div className="software-capability-top"><span>{item.number} / CAPABILITY</span><span>↗</span></div>
+            <h3>{item.title}</h3><p>{item.text}</p>
+            <div className="software-capability-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
           </article>
         ))}
       </section>
 
-      <section className="software-value">
-        <div>
-          <span className="section-label">THE RIGHT APPROACH</span>
-          <h2>
-            Technology should
-            <br />
-            <span>work for you.</span>
-          </h2>
-        </div>
-        <div className="software-value-copy">
-          <p>
-            Every project starts with understanding the problem—not jumping
-            straight into code. We focus on what is useful today while making
-            thoughtful decisions for tomorrow.
-          </p>
-          <div className="software-value-points">
-            <span>Purpose before complexity</span>
-            <span>Clear, usable experiences</span>
-            <span>Built with room to grow</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="software-process">
-        <div className="software-process-heading">
-          <span className="section-label">OUR PROCESS</span>
-          <h2>
-            From first thought
-            <br />
-            <span>to working solution.</span>
-          </h2>
-        </div>
-        <div className="software-process-grid">
+      <section className="software-process-redesign">
+        <div className="software-process-redesign-heading"><span className="section-label">A CLEAR PROCESS</span><h2>From challenge<br /><span>to solution.</span></h2></div>
+        <div className="software-process-redesign-grid">
           {stages.map(([number, title, description]) => (
-            <article className="software-process-step" key={number}>
-              <span>{number}</span>
-              <h3>{title}</h3>
-              <p>{description}</p>
+            <article className="software-process-redesign-step" key={number}>
+              <span>{number}</span><div><h3>{title}</h3><p>{description}</p></div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="software-cta">
-        <span className="section-label">LET'S MAKE IT USEFUL</span>
-        <h2>
-          Have a problem
-          <br />
-          <span>worth solving?</span>
-        </h2>
-        <p>Tell us what you have in mind. Let's explore what the right software could make possible.</p>
-        <Link to="/contact" className="software-button">
-          Start a Conversation <span aria-hidden="true">↗</span>
-        </Link>
+      <section className="software-redesign-cta">
+        <span className="section-label">LET'S BUILD WITH PURPOSE</span>
+        <h2>Have a challenge<br /><span>we can help solve?</span></h2>
+        <p>Tell us what is slowing you down. We’ll explore a practical software solution together.</p>
+        <Link to="/contact" className="software-button">Talk to our team <span>↗</span></Link>
       </section>
     </main>
   );
