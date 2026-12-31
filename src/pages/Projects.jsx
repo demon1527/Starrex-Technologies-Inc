@@ -26,6 +26,26 @@ const projects=[
   },
   {
     number:"03",
+    title:"Expense Tracker Pro",
+    category:"Web Application / Personal Finance",
+    description:"A smart expense manager with budgets, analytics, savings challenges and loan tracking, installable on any phone.",
+    tech:["Web Application","Firebase"],
+    status:"Live Project",
+    to:"/products",
+    image:"/Images/expense-tracker-pro-preview.webp",
+    mobileImage:"/Images/expense-tracker-pro-preview.webp"
+  },
+  {
+    number:"04",
+    title:"TechBlogsDaily",
+    category:"Blog / Content Website",
+    description:"A modern technology blog with a custom admin dashboard for publishing and managing articles.",
+    tech:["Web Development","Firebase"],
+    status:"Coming Soon",
+    link:null
+  },
+  {
+    number:"05",
     title:"Arcline Associates",
     category:"Construction Website",
     description:"A professional website for a construction and property business.",
@@ -34,7 +54,7 @@ const projects=[
     link:null
   },
   {
-    number:"04",
+    number:"06",
     title:"Restaurant Management System",
     category:"Restaurant Software",
     description:"A system for managing menus, orders, customers, and payments.",
@@ -92,7 +112,12 @@ function Projects(){
                 <div className="project-tech">
                   {p.tech.map(t=><span key={t}>{t}</span>)}
                 </div>
-                {p.link ? (
+                {p.to ? (
+                  <Link to={p.to} className="project-bottom">
+                    <span>VIEW IN PRODUCTS</span>
+                    <span className="project-arrow">↗</span>
+                  </Link>
+                ) : p.link ? (
                   <a href={p.link} target="_blank" rel="noopener noreferrer" className="project-bottom">
                     <span>EXPLORE PROJECT</span>
                     <span className="project-arrow">↗</span>
